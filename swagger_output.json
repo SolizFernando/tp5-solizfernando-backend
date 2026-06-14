@@ -1,0 +1,696 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Trabajo práctico backend",
+    "description": "API REST con Express, Sequelize y PostgreSQL",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Socios"
+    },
+    {
+      "name": "Transacciones"
+    },
+    {
+      "name": "Empleados"
+    },
+    {
+      "name": "Publicaciones"
+    }
+  ],
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/socios/": {
+      "post": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Dar de alta un socio",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del socio a crear",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Socio creado",
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Recuperar todos los socios",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de socios",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Socio"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/socios/activos": {
+      "get": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Recuperar socios activos",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de socios activos",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Socio"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/socios/{id}": {
+      "put": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Modificar un socio",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID del socio"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del socio para actualizar",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio actualizado",
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Eliminar un socio",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID del socio"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio eliminado"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/transacciones/": {
+      "post": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Dar de alta una transacción",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la transacción a crear",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Transacción creada",
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Recuperar todas las transacciones",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Transaccion"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/transacciones/cliente/{email}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Recuperar histórico de transacciones de un cliente por email",
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Email del cliente"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transacciones del cliente",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Transaccion"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/transacciones/{origen}/{destino}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Recuperar transacciones por idioma origen y destino",
+        "description": "",
+        "parameters": [
+          {
+            "name": "origen",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Idioma de origen"
+          },
+          {
+            "name": "destino",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Idioma de destino"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transacciones por idiomas",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Transaccion"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/empleados/": {
+      "post": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Dar de alta un empleado",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del empleado a crear",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Empleado creado",
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener todos los empleados",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de empleados",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Empleado"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/empleados/{id}": {
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener un empleado",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID del empleado"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empleado encontrado",
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/": {
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Dar de alta una publicación",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la publicación a crear",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Publicación creada",
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Recuperar todas las publicaciones con empleado",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Publicacion"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/buscar": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Buscar publicaciones por título parcial y vigente",
+        "description": "",
+        "parameters": [
+          {
+            "name": "titulo",
+            "in": "query",
+            "description": "Texto parcial del título",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "vigente",
+            "in": "query",
+            "description": "Filtrar publicaciones vigentes (true/false)",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado de la búsqueda",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Publicacion"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/{id}": {
+      "put": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Modificar una publicación",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID de la publicación"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la publicación a actualizar",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicación actualizada",
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Eliminar una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicación eliminada"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Socio": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "Juan"
+        },
+        "apellido": {
+          "type": "string",
+          "example": "Pérez"
+        },
+        "foto": {
+          "type": "string",
+          "example": "https://..."
+        },
+        "dni": {
+          "type": "string",
+          "example": "12345678"
+        },
+        "numeroSocio": {
+          "type": "number",
+          "example": 1
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "Transaccion": {
+      "type": "object",
+      "properties": {
+        "idiomaOrigen": {
+          "type": "string",
+          "example": "es"
+        },
+        "textoOrigen": {
+          "type": "string",
+          "example": "Hola"
+        },
+        "idiomaDestino": {
+          "type": "string",
+          "example": "en"
+        },
+        "textoDestino": {
+          "type": "string",
+          "example": "Hello"
+        },
+        "emailCliente": {
+          "type": "string",
+          "example": "cliente@mail.com"
+        }
+      }
+    },
+    "Empleado": {
+      "type": "object",
+      "properties": {
+        "apellido": {
+          "type": "string",
+          "example": "Gómez"
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Ana"
+        },
+        "dni": {
+          "type": "string",
+          "example": "30111222"
+        },
+        "email": {
+          "type": "string",
+          "example": "ana@empresa.com"
+        }
+      }
+    },
+    "Publicacion": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "example": "Nuevo aviso"
+        },
+        "contenido": {
+          "type": "string",
+          "example": "Contenido de la publicación"
+        },
+        "imagenAsociada": {
+          "type": "string",
+          "example": "data:image/png;base64,..."
+        },
+        "fechaPublicacion": {
+          "type": "string",
+          "example": "2026-06-12"
+        },
+        "vigente": {
+          "type": "boolean",
+          "example": true
+        },
+        "empleadoId": {
+          "type": "number",
+          "example": 1
+        }
+      }
+    }
+  }
+}

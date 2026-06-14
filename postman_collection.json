@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "tp5-solizfernando-backend",
+    "_postman_id": "5f4d0cb6-8b2f-4f27-9d79-000000000001",
+    "description": "Colección de testeo de todos los servicios de la API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Socios",
+      "item": [
+        {
+          "name": "Crear socio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/socios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"foto\": \"https://example.com/foto.jpg\",\n  \"dni\": \"12345678\",\n  \"numeroSocio\": 1,\n  \"activo\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener socios",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/socios"
+          }
+        },
+        {
+          "name": "Obtener socios activos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/socios/activos"
+          }
+        },
+        {
+          "name": "Modificar socio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/socios/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"foto\": \"https://example.com/foto.jpg\",\n  \"dni\": \"12345678\",\n  \"numeroSocio\": 1,\n  \"activo\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar socio",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/socios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transacciones",
+      "item": [
+        {
+          "name": "Crear transacción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/transacciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idiomaOrigen\": \"es\",\n  \"textoOrigen\": \"Hola\",\n  \"idiomaDestino\": \"en\",\n  \"textoDestino\": \"Hello\",\n  \"emailCliente\": \"cliente@mail.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener transacciones",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/transacciones"
+          }
+        },
+        {
+          "name": "Transacciones por cliente",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/transacciones/cliente/cliente@mail.com"
+          }
+        },
+        {
+          "name": "Transacciones por idiomas",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/transacciones/es/en"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empleados",
+      "item": [
+        {
+          "name": "Crear empleado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/empleados",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apellido\": \"Gómez\",\n  \"nombre\": \"Ana\",\n  \"dni\": \"30111222\",\n  \"email\": \"ana@empresa.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener empleados",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/empleados"
+          }
+        },
+        {
+          "name": "Obtener empleado",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/empleados/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publicaciones",
+      "item": [
+        {
+          "name": "Crear publicación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/publicaciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Nuevo aviso\",\n  \"contenido\": \"Contenido de la publicación\",\n  \"imagenAsociada\": \"data:image/png;base64,AAA\",\n  \"fechaPublicacion\": \"2026-06-12\",\n  \"vigente\": true,\n  \"empleadoId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Obtener publicaciones",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/publicaciones"
+          }
+        },
+        {
+          "name": "Buscar publicaciones",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/publicaciones/buscar?titulo=aviso&vigente=true"
+          }
+        },
+        {
+          "name": "Modificar publicación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:3000/api/publicaciones/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Nuevo aviso editado\",\n  \"contenido\": \"Contenido actualizado\",\n  \"imagenAsociada\": \"data:image/png;base64,AAA\",\n  \"fechaPublicacion\": \"2026-06-12\",\n  \"vigente\": false,\n  \"empleadoId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar publicación",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/publicaciones/1"
+          }
+        }
+      ]
+    }
+  ]
+}
